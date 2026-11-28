@@ -36,7 +36,7 @@
       <h2>About Me</h2>
       <p>Welcome to my CS-499 Computer Science Capstone ePortfolio. I created this website to show how I have applied skills from my computer science coursework to improve an existing application. My goal is to demonstrate not only the finished features, but also how I planned, tested, and troubleshot those improvements.</p>
       <p>The main artifact in my portfolio is Travlr Getaways, a full-stack travel application that I originally developed in CS-465. It uses Angular for the administrative interface, Node.js and Express for its API, and MongoDB for trip information. I selected this project because I could build on a working application while strengthening it in three areas: software design and engineering, algorithms and data structures, and databases.</p>
-      <p>As I work through the capstone, I am documenting my changes and reflecting on challenges I encountered. The source code is available through the GitHub links below, and I will continue updating this portfolio as the remaining enhancement is completed.</p>
+      <p>Throughout the capstone, I documented my changes and reflected on the challenges I encountered. I have now implemented enhancements in all three areas, and I am continuing to review my work and prepare the final ePortfolio. The source code for the enhancements is available through the GitHub links below.</p>
     </section>
 
     <section id="engineering">
@@ -68,14 +68,23 @@
 
     <section id="databases">
       <h2>Enhancement Three: Databases</h2>
-      
-      <p>My next enhancement will focus on improving the MongoDB trip schema and adding stronger data validation. I will update this section after the database work has been implemented, tested, and reviewed.</p>
+      <h3>Purpose and improvements</h3>
+      <p>For my third enhancement, I focused on making the Travlr Getaways database more reliable. The application already used MongoDB to store trip information, but the original Mongoose schema mainly checked whether fields were present. I wanted to add stronger rules to help prevent incorrect trip information from being saved.</p>
+      <p>I updated the trip schema to clean up extra spaces in text fields, format trip codes in uppercase, and enforce length requirements for trip codes and names. I also added validation to reject missing information and prices that are blank, invalid, zero, or negative. I kept prices stored as strings because the existing Angular application uses that format, and I wanted to improve validation without breaking my earlier enhancements.</p>
+      <h3>Database operations and error handling</h3>
+      <p>I also updated the Express controller to improve the way it handles database operations. I enabled Mongoose validation during trip updates with <code>runValidators: true</code>, so an invalid value cannot simply bypass the schema rules when an existing trip is edited. I improved the API responses so invalid trip information returns a <code>400 Bad Request</code> response, while duplicate trip codes return <code>409 Conflict</code>. These messages make it easier to understand what went wrong without returning an entire database error object.</p>
+      <p>These improvements helped me practice working with MongoDB, Mongoose, and Express while thinking more carefully about data integrity. I learned that validation needs to be considered when adding records and when updating them, not just when a database schema is first created.</p>
+      <h3>Testing, challenges, and reflection</h3>
+      <p>To test the changes, I tried saving a negative price, a trip name that was too short, and records with missing required fields. The schema rejected each one. I also tested duplicate trip codes, confirmed that an invalid update was rejected while the original price stayed unchanged, and verified that a valid test trip could still be created and retrieved. I used temporary records for these tests so I would not change the original trip data.</p>
+      <p>I then tested the API using an authenticated request and confirmed that it returned the expected <code>400</code> response for an invalid price and <code>409</code> for a duplicate trip code. Finally, I reopened the Angular administration page and checked that the trip listing, searching, price filtering, and sorting features still worked. One challenge was making sure the new validation did not interfere with features I had already completed. This enhancement helped me understand how the frontend, backend, and database depend on each other.</p>
+      <p><a href="https://github.com/AndresJC96/cs465-fullstack/tree/cs499-database-enhancement">View the database enhancement and test code on GitHub</a></p>
     </section>
 
     <section>
       <h2>Project Repository</h2>
-      <p><a href="https://github.com/AndresJC96/cs465-fullstack/tree/module7">View Travlr Getaways enhancements on GitHub</a></p>
-      <p>Enhancement narratives and final artifact documentation will be added as the remaining milestone work.</p>
+      <p><a href="https://github.com/AndresJC96/cs465-fullstack/tree/module7">View the earlier Travlr Getaways enhancements on GitHub</a></p>
+      <p><a href="https://github.com/AndresJC96/cs465-fullstack/tree/cs499-database-enhancement">View the database enhancement and tests on GitHub</a></p>
+      <p>I will add final artifact documentation and make any revisions after reviewing instructor feedback.</p>
     </section>
   </main>
 
