@@ -82,6 +82,7 @@
       <p>I tested the administrator login and confirmed that the authentication request worked. While making the changes, I practiced troubleshooting, reviewing how different parts of the application communicate, and committing my progress through GitHub. I gained a better understanding of why security checks should be handled in both the user interface and the back end, rather than relying on only one layer.</p>
       <p>This enhancement helped me apply software design and engineering concepts to a project I had already built. I plan to review any instructor feedback and make further improvements if needed.</p>
       <p><a href="https://github.com/AndresJC96/cs465-fullstack/tree/module7">Explore the Travlr Getaways project code</a></p>
+          <p><a href="narrative-software-engineering.html">Read the full Software Design and Engineering narrative</a></p>
     </section>
 
     <section id="algorithms">
@@ -97,6 +98,7 @@
       <p>One challenge came when the trip listing did not show any records. I checked the API and MongoDB and discovered that the trips collection was empty. I used MongoDB Compass to import the original trip data, then retested the page. After that, I confirmed that searching by a trip name, setting a maximum price, and changing the sort order produced the expected results.</p>
       <p>I originally considered pagination, but I deferred it so I could concentrate on testing the search, filter, and sorting features. Since the application currently has only a few trip records, pagination was not necessary for this stage. The experience showed me how important it is to check the entire application from the Angular interface to the database when something does not work as expected.</p>
       <p><a href="https://github.com/AndresJC96/cs465-fullstack/tree/module7">View enhanced Travlr Getaways code on GitHub</a></p>
+          <p><a href="narrative-algorithms.html">Read the full Algorithms and Data Structures narrative</a></p>
     </section>
 
     <section id="databases">
@@ -111,6 +113,7 @@
       <p>To test the changes, I tried saving a negative price, a trip name that was too short, and records with missing required fields. The schema rejected each one. I also tested duplicate trip codes, confirmed that an invalid update was rejected while the original price stayed unchanged, and verified that a valid test trip could still be created and retrieved. I used temporary records for these tests so I would not change the original trip data.</p>
       <p>I then tested the API using an authenticated request and confirmed that it returned the expected <code>400</code> response for an invalid price and <code>409</code> for a duplicate trip code. Finally, I reopened the Angular administration page and checked that the trip listing, searching, price filtering, and sorting features still worked. One challenge was making sure the new validation did not interfere with features I had already completed. This enhancement helped me understand how the frontend, backend, and database depend on each other.</p>
       <p><a href="https://github.com/AndresJC96/cs465-fullstack/tree/cs499-database-enhancement">View the database enhancement and test code on GitHub</a></p>
+          <p><a href="narrative-databases.html">Read the full Databases narrative</a></p>
     </section>
 
     <section>
